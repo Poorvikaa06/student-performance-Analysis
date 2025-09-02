@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; background: #f5f5f5; }
+    .card {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      background: #007bff;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="welcome">Welcome</h1>
+    <p id="info"></p>
+    <button id="logout">Logout</button>
+  </div>
+
+  <script>
+    const raw = sessionStorage.getItem("student");
+    if (!raw) {
+      window.location.href = "login.html";
+    } else {
+      const user = JSON.parse(raw);
+      document.getElementById("welcome").textContent = `Hello, ${user.name}!`;
+      document.getElementById("info").textContent = `Your Student ID: ${user.id}`;
+    }
+
+    document.getElementById("logout").addEventListener("click", () => {
+      sessionStorage.removeItem("student");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
